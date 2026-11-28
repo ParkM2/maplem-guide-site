@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, SITE_DESC, getCategories, url } from '../lib/site';
+import { SITE_NAME, SITE_DESC, getCategories, url, BOARD_OPEN } from '../lib/site';
 import ThemeHead from '../components/ThemeHead.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import SiteSearch from '../components/SiteSearch.astro';
@@ -90,7 +90,7 @@ const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
           <a href={url(`/${c.slug}/`)} aria-current={current === c.slug ? 'page' : undefined}>{c.name}</a>
         ))}
         <a href={url('/calc/')} class="qna-link" aria-current={current === 'calc' ? 'page' : undefined}>계산기</a>
-        <a href={url('/board/')} class="qna-link" aria-current={current === 'board' ? 'page' : undefined}>질문/의견 게시판</a>
+        {BOARD_OPEN && <a href={url('/board/')} class="qna-link" aria-current={current === 'board' ? 'page' : undefined}>질문/의견 게시판</a>}
       </nav>
       <div class="head-tools">
         <SiteSearch />

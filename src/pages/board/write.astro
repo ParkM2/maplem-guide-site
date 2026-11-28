@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/site';
+
+// 게시판을 숨겼을 때 막을 수 있도록 요청마다 그립니다(src/middleware.ts).
+export const prerender = false;
 ---
 <Base title="질문/의견 쓰기" current="board" noindex>
   <h1 id="bd-h1">질문/의견 쓰기</h1>
