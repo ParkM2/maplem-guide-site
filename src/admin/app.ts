@@ -961,6 +961,7 @@ function fillCategorySelect(selected?: string) {
 }
 
 // ---------- 쓰던 글 자동 보관 ----------
+let loadedUpdated = '';
 const META_FIELDS = ['#m-slug', '#m-category', '#m-summary', '#m-patch', '#m-updated', '#m-order'];
 const backupKey = () => (current.about ? 'about' : current.file ?? 'new');
 let lastBackup = '';
@@ -1040,6 +1041,7 @@ async function openEditor(file: string | null) {
     set('#m-summary', '');
     set('#m-patch', '');
     set('#m-updated', today());
+    loadedUpdated = '';
     setKeywords(kwDefaults);
     set('#m-order', 100);
     current.draft = true;
@@ -1057,6 +1059,8 @@ async function openEditor(file: string | null) {
       set('#m-summary', data.summary);
       set('#m-patch', data.patch);
       set('#m-updated', data.updated);
+      // 불러온 날짜를 기억해 두고, 저장할 때 그대로면 오늘 날짜로 바꿔요 (직접 바꾼 날짜는 그대로 둠)
+      loadedUpdated = String(data.updated ?? '');
       setKeywords(data.tags ?? []);
       set('#m-order', data.order ?? 100);
       current.draft = Boolean(data.draft);
@@ -1163,7 +1167,7 @@ async function doSave(asDraft: boolean) {
           category: $<HTMLSelectElement>('#m-category').value,
           summary: val('#m-summary'),
           patch: val('#m-patch'),
-          updated: val('#m-updated') || today(),
+          updated: !val('#m-updated') || val('#m-updated') === loadedUpdated ? today() : val('#m-updated'),
           tags: keywords,
           order: Number(val('#m-order') || 100),
           draft: asDraft,
